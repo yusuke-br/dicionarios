@@ -1,0 +1,3 @@
+/* Sem JavaScript: só português. Com JavaScript: só o elemento escolhido de cada grupo (classe L-on). */
+html:not(.i18n) [class*="L-"]:not(.L-pt){display:none!important}
+html.i18n [class*="L-"]:not(.L-on){display:none!important}
