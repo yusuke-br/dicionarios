@@ -37,16 +37,21 @@ ul{margin:0 0 12px;padding-left:1.2em;max-width:66ch}li{margin-bottom:6px}
 .nav a{color:var(--jenink)}
 hr{border:0;border-top:1px solid var(--rule);margin:40px 0 0}
 small{color:var(--mute)}
+html:not(.es) .L-es,html.es .L-pt{display:none}
+.lang{display:flex;gap:4px;justify-content:flex-end}.lang button{font:600 14px "Source Sans 3",sans-serif;background:none;border:1px solid rgba(255,255,255,.35);color:#cfd7de;border-radius:6px;padding:6px 10px;min-height:36px;cursor:pointer}.lang button[aria-pressed=true]{background:#f3efe8;color:#1d3446}
+.ex{color:var(--uru)}
 </style>
 </head>
 <body>
 <header><div class="in">
-<a class="ui" href="./">← Voltar à busca</a>
-<h1>Sobre os dicionários de tupi antigo e guarani antigo</h1>
-<p class="ui">De onde vêm os dados, como foram transcritos e o que significam as formas atualizadas.</p>
+<div class="lang ui" role="group" aria-label="Idioma"><button type="button" data-lang="pt">Português</button><button type="button" data-lang="es">Español</button></div>
+<a class="ui" href="./"><span class="L-pt">← Voltar à busca</span><span class="L-es">← Volver a la búsqueda</span></a>
+<h1><span class="L-pt">Sobre os dicionários de tupi antigo e guarani antigo</span><span class="L-es" lang="es">Sobre los diccionarios de tupí antiguo y guaraní antiguo</span></h1>
+<p class="ui"><span class="L-pt">De onde vêm os dados, como foram transcritos e o que significam as formas atualizadas.</span><span class="L-es" lang="es">De dónde vienen los datos, cómo se transcribieron y qué significan las formas actualizadas.</span></p>
 </div></header>
 <main>
-<nav class="nav ui" aria-label="Nesta página"><a href="#fontes">Fontes</a><a href="#metodo">Como foi feito</a><a href="#formas">Formas atualizadas</a><a href="#limites">Limites</a><a href="#contato">Contato</a><a href="#es">En español</a></nav>
+<div class="L-pt">
+<nav class="nav ui" aria-label="Nesta página"><a href="#fontes">Fontes</a><a href="#metodo">Como foi feito</a><a href="#formas">Formas atualizadas</a><a href="#limites">Limites</a><a href="#contato">Contato</a></nav>
 
 <p>Este é um projeto pessoal de preservação cultural e democratização do conhecimento. O site reúne, numa busca só, vocabulários das duas grandes línguas gerais da América do Sul colonial: o <b>tupi antigo</b> da costa do Brasil (a <i>língua brasílica</i>) e o <b>guarani antigo</b> das missões jesuíticas. São obras dos séculos XVI e XVII, hoje em domínio público, que circulavam apenas em edições raras ou em fac-símiles difíceis de consultar. A ideia é que qualquer pessoa possa procurar uma palavra em português, espanhol, tupi ou guarani, na grafia antiga ou na atual, e chegar ao verbete original.</p>
 
@@ -70,6 +75,7 @@ small{color:var(--mute)}
 <li><b>Leitura óptica.</b> As páginas passaram por reconhecimento de texto (OCR, com o Tesseract), que serviu só como primeiro rascunho.</li>
 <li><b>Revisão página a página.</b> O rascunho foi corrigido página por página contra as imagens, com a ajuda de inteligência artificial (Claude, da Anthropic): letras mal lidas, acentos e sinais próprios das línguas indígenas (<span class="ex">ŷ, î, û, ĩ, ỹ</span>…), palavras partidas no fim da linha e verbetes divididos entre páginas.</li>
 <li><b>Grafia original.</b> A transcrição conserva a grafia impressa: <i>u</i> por <i>v</i>, <i>i</i> por <i>j</i>, til de abreviatura (<i>cõ</i>, <i>hũa</i>), abreviaturas (<i>q.</i>, <i>l.</i> = <i>vel</i>, <i>ut</i>) e a ortografia castelhana de 1640 (<i>vn</i>, <i>hazer</i>, <i>ç</i>).</li>
+<li><b>Traduções.</b> Para que tudo possa ser consultado em português e em espanhol, os verbetes portugueses do Vocabulário foram traduzidos para o espanhol, e os espanhóis de Montoya para o português. Essas traduções foram feitas para este site (com ajuda de inteligência artificial) e aparecem em cinza, separadas do texto original.</li>
 <li><b>Organização.</b> Cada verbete foi separado em entrada (português ou espanhol) e explicação (tupi ou guarani), com a página de origem, e daí saíram esta busca e os índices invertidos.</li>
 </ul>
 
@@ -82,7 +88,7 @@ small{color:var(--mute)}
 </ul>
 
 <h2 id="limites">Limites</h2>
-<p>As formas atualizadas são mecânicas e aproximadas: uma palavra pode ter sido tomada pela língua errada ou receber uma grafia moderna discutível. Em caso de dúvida, vale sempre a forma original, que está sempre ao lado. Apesar da revisão, a transcrição pode conter erros de leitura; correções são muito bem-vindas.</p>
+<p>As formas atualizadas e as traduções são aproximadas: uma palavra pode ter sido tomada pela língua errada ou receber uma grafia moderna discutível. Em caso de dúvida, vale sempre a forma original, que está sempre ao lado. Apesar da revisão, a transcrição pode conter erros de leitura; correções são muito bem-vindas.</p>
 
 <div class="contact" id="contato">
 <p class="ui"><b>Contato</b></p>
@@ -90,17 +96,52 @@ small{color:var(--mute)}
 <p class="mail"><a href="mailto:contatorubensmiranda@gmail.com">contatorubensmiranda@gmail.com</a></p>
 </div>
 
-<hr>
-<section id="es" lang="es">
-<h2>En español</h2>
-<p>Proyecto personal de preservación cultural y democratización del conocimiento. Este sitio reúne en una sola búsqueda diccionarios de <b>tupí antiguo</b> (la <i>língua brasílica</i> de la costa de Brasil) y de <b>guaraní antiguo</b> (el de las misiones jesuíticas), obras de los siglos XVI y XVII hoy en dominio público.</p>
+</div>
+<div class="L-es" lang="es">
+<nav class="nav ui" aria-label="En esta página"><a href="#fuentes">Fuentes</a><a href="#metodo-es">Cómo se hizo</a><a href="#formas-es">Formas actualizadas</a><a href="#limites-es">Límites</a><a href="#contacto">Contacto</a></nav>
+<p>Este es un proyecto personal de preservación cultural y democratización del conocimiento. El sitio reúne, en una sola búsqueda, vocabularios de las dos grandes lenguas generales de la Sudamérica colonial: el <b>tupí antiguo</b> de la costa de Brasil (la <i>língua brasílica</i>) y el <b>guaraní antiguo</b> de las misiones jesuíticas. Son obras de los siglos XVI y XVII, hoy de dominio público, que solo circulaban en ediciones raras o en facsímiles difíciles de consultar. La idea es que cualquier persona pueda buscar una palabra en portugués, español, tupí o guaraní, en la grafía antigua o en la actual, y llegar a la entrada original.</p>
+<h2 id="fuentes">Fuentes</h2>
+<div class="src">
+<h3>Tupí antiguo — Vocabulário na língua brasílica</h3>
+<p>Diccionario portugués–tupí de los jesuitas de Brasil, compilado entre fines del siglo XVI y comienzos del XVII, sin nombre de autor (Serafim Leite lo atribuyó al P. Leonardo do Vale; Plínio Ayrosa admitió la colaboración de Anchieta). Se conocen varias copias manuscritas; las principales son la de São Paulo, fechada en 1621, y la de la Biblioteca Nacional de Lisboa (Fg. 3144).</p>
+<p>El texto de este sitio sigue la <b>2.ª edición preparada por Carlos Drumond</b> (Facultad de Filosofía, Ciencias y Letras de la Universidad de São Paulo; vol. I, 1952; vol. II, 1953), que revisó la edición de Ayrosa (1938) y la completó con el manuscrito de Lisboa. En los casos dudosos se cotejó con la edición de 1938. Los textos introductorios de esas ediciones no se reproducen. Las referencias del tipo <i>p. I·17</i> remiten a las páginas de los dos volúmenes de 1952–1953.</p>
+<p><small>7.534 entradas · <a href="tupi-antigo/">leer por letra</a></small></p>
+</div>
+<div class="src">
+<h3>Guaraní antiguo — Arte, y bocabulario de la lengua guarani</h3>
+<p>Vocabulario español–guaraní del jesuita Antonio Ruiz de Montoya (1585–1652), impreso en Madrid por Juan Sánchez en 1640. El texto se transcribió del <b>ejemplar de 1640 de la John Carter Brown Library</b>, digitalizado por el Internet Archive; la reimpresión de Julio Platzmann (Leipzig, 1876) sirvió solo de borrador, y donde hubo diferencias prevaleció la lectura de 1640. Las referencias <i>I, p. 108</i> y <i>II, p. 15</i> remiten a las dos partes del vocabulario (A–E y F–Z), cada una con paginación propia.</p>
+<p><small>13.118 entradas · <a href="guarani-antigo/">leer por letra</a></small></p>
+</div>
+<p>Otros vocabularios de tupí y guaraní se irán añadiendo a medida que estén listos.</p>
+<h2 id="metodo-es">Cómo se hizo</h2>
 <ul>
-<li><b>Vocabulário na língua brasílica</b> (portugués–tupí, anónimo jesuítico, fines del s. XVI–inicios del XVII), según la 2.ª edición de Carlos Drumond (Universidad de São Paulo, 1952–1953), cotejada con la de Plínio Ayrosa (1938).</li>
-<li><b>Arte, y bocabulario de la lengua guarani</b> de Antonio Ruiz de Montoya (Madrid, 1640), transcrito del ejemplar de la John Carter Brown Library digitalizado por el Internet Archive.</li>
+<li><b>Imágenes.</b> Siempre se partió de los facsímiles digitalizados de las ediciones indicadas arriba.</li>
+<li><b>Lectura óptica.</b> Las páginas pasaron por reconocimiento de texto (OCR, con Tesseract), que sirvió solo como primer borrador.</li>
+<li><b>Revisión página por página.</b> El borrador se corrigió página por página contra las imágenes, con ayuda de inteligencia artificial (Claude, de Anthropic): letras mal leídas, acentos y signos propios de las lenguas indígenas (<span class="ex">ŷ, î, û, ĩ, ỹ</span>…), palabras cortadas a final de línea y entradas divididas entre páginas.</li>
+<li><b>Grafía original.</b> La transcripción conserva la grafía impresa: <i>u</i> por <i>v</i>, <i>i</i> por <i>j</i>, tilde de abreviatura (<i>cõ</i>, <i>hũa</i>), abreviaturas (<i>q.</i>, <i>l.</i> = <i>vel</i>, <i>ut</i>) y la ortografía castellana de 1640 (<i>vn</i>, <i>hazer</i>, <i>ç</i>).</li>
+<li><b>Organización.</b> Cada entrada se separó en encabezado (portugués o español) y explicación (tupí o guaraní), con su página de origen; de ahí salieron esta búsqueda y los índices inversos.</li>
+<li><b>Traducciones.</b> Para que todo pueda consultarse en portugués y en español, las entradas portuguesas del Vocabulário se tradujeron al español, y las españolas de Montoya al portugués. Estas traducciones se hicieron para este sitio (con ayuda de inteligencia artificial) y aparecen en gris, separadas del texto original.</li>
 </ul>
-<p>Las páginas se pasaron por OCR (Tesseract) y luego se revisaron una por una contra los facsímiles, con ayuda de inteligencia artificial (Claude, de Anthropic). La transcripción conserva la grafía impresa; las formas actualizadas entre ‹ › son automáticas y aproximadas, y ante cualquier duda vale el original.</p>
-<p>Contacto (Rubens Miranda): <a href="mailto:contatorubensmiranda@gmail.com">contatorubensmiranda@gmail.com</a></p>
-</section>
+<h2 id="formas-es">Formas actualizadas</h2>
+<p>Debajo del texto original, cada entrada trae formas en grafía actual, hechas de modo automático para facilitar la búsqueda y la lectura:</p>
+<ul>
+<li><b>Portugués actualizado</b> (Vocabulário na língua brasílica): solo cambia la ortografía (<i>Açoutar nas nadegas cõ a mão</i> → <i>Açoitar nas nádegas com a mão</i>); el vocabulario antiguo se mantiene. Las palabras latinas de las explicaciones no se tocan.</li>
+<li><b>Tupí normalizado</b>, entre ‹ ›: grafía próxima a la de E. A. de Almeida Navarro (<i>Dicionário de tupi antigo</i>): <i>y</i> por <i>ig</i> e <i>ŷ</i>, <i>s</i> por <i>ç</i>, <i>k</i> por <i>c</i> y <i>qu</i>, <i>î</i> y <i>û</i> para las semivocales (<i>Jacig</i> → ‹Îasy›).</li>
+<li><b>Guaraní actual</b>, entre ‹ ›: transliteración letra por letra de la grafía de Montoya a la actual (<i>Tûpâ</i> → ‹Tupã›). No traduce ni actualiza el vocabulario, y el <i>puso</i> (') solo aparece donde el acento de 1640 lo sugiere.</li>
+</ul>
+<h2 id="limites-es">Límites</h2>
+<p>Las formas actualizadas y las traducciones son aproximadas: una palabra puede haberse tomado por la lengua equivocada o recibir una grafía moderna discutible. Ante cualquier duda vale siempre la forma original, que está siempre al lado. A pesar de la revisión, la transcripción puede contener errores de lectura; las correcciones son muy bienvenidas.</p>
+<div class="contact" id="contacto">
+<p class="ui"><b>Contacto</b></p>
+<p>Organización: <b>Rubens Miranda</b>. Para dudas sobre las fuentes, correcciones o sugerencias de otros vocabularios:</p>
+<p class="mail"><a href="mailto:contatorubensmiranda@gmail.com">contatorubensmiranda@gmail.com</a></p>
+</div>
+</div>
 </main>
+<script>
+{const H=document.documentElement;let L='pt';try{const u=new URLSearchParams(location.search).get('lang');L=u==='es'||u==='pt'?u:(location.hash==='#es'?'es':localStorage.getItem('dic-lang')||((navigator.language||'').startsWith('es')?'es':'pt'))}catch(e){}
+const set=l=>{H.classList.toggle('es',l==='es');H.lang=l==='es'?'es':'pt-BR';document.title=l==='es'?'Sobre los diccionarios de tupí antiguo y guaraní antiguo — fuentes y método':'Sobre os dicionários de tupi antigo e guarani antigo — fontes e método';document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));try{localStorage.setItem('dic-lang',l)}catch(e){}};
+set(L);document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button');if(b)set(b.dataset.lang)});}
+</script>
 </body>
 </html>
