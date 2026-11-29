@@ -67,7 +67,7 @@ mark{background:var(--hl);color:inherit;border-radius:2px}
 .about{font-size:15px;color:var(--mute);border-top:1px solid var(--rule);margin-top:34px;padding-top:14px}
 .about h2{font:600 16px "Source Sans 3",sans-serif;color:var(--ink);margin:14px 0 4px}
 .about p{margin:0 0 8px;max-width:70ch}
-html:not(.es) .L-es,html.es .L-pt{display:none}
+
 .lang{display:flex;gap:4px;justify-content:flex-end;margin:-8px 0 6px}.lang button{font:600 14px "Source Sans 3",sans-serif;background:none;border:1px solid rgba(255,255,255,.35);color:#cfd7de;border-radius:6px;padding:6px 10px;min-height:36px;cursor:pointer}.lang button[aria-pressed=true]{background:#f3ead7;color:#1b2731}
 .e .tr{grid-column:1;color:var(--mute);font-size:15px}.e .tr i{font-style:normal;font-size:12px;letter-spacing:.04em;margin-right:6px;text-transform:uppercase}
 .about span.ex{font-family:"Gentium Book Plus",serif;color:var(--uru)}
@@ -92,6 +92,7 @@ html:not(.es) .L-es,html.es .L-pt{display:none}
 @media(max-width:600px){.cards{grid-template-columns:1fr 1fr;gap:10px}.cd .im{margin:6px 6px 0}}
 .cred{font:13px/1.5 "Source Sans 3",sans-serif;color:var(--mute);border-top:1px solid var(--rule);margin-top:26px;padding-top:12px}.cred a{color:inherit}
 </style>
+<link rel="stylesheet" href="/assets/i18n.css"><script src="/assets/i18n.js"></script>
 </head>
 <body>
 <header><div class="in">
@@ -137,14 +138,13 @@ const fold=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/['’ʼ]/g,'').
 const loose=s=>fold(s).replace(/ig(?![aeiou])/g,'i').replace(/qu(?=[ei])/g,'k').replace(/[kq]/g,'c').replace(/[yj]/g,'i').replace(/ç/g,'s').replace(/c(?=[ei])/g,'s').replace(/v/g,'u').replace(/([a-z])\1/g,'$1').replace(/h/g,'');
 const T={pt:{all:'Todos',both:'Ambos',load:'Carregando os verbetes…',nload:'Não foi possível carregar os verbetes.',inl:(n,l)=>`${n} verbetes na letra ${l}.`,tot:(n,d)=>`${n} verbetes. Digite uma palavra${d?' ou escolha uma letra':''}.`,res:(n,q)=>`${n} verbete${n>1?'s':''} para “${q}”.`,none:q=>`Nada encontrado para <b>${q}</b>. Tente só o começo da palavra, ou escolha “Todos” e “Ambos”.`,ph:'Ex.: água, casa, y, tatá, kunhã…',loc:'pt-BR',PT:'Português',ES:'Espanhol',TP:'Tupi antigo',GN:'Guarani antigo'},
  es:{all:'Todos',both:'Ambos',load:'Cargando las entradas…',nload:'No se pudieron cargar las entradas.',inl:(n,l)=>`${n} entradas en la letra ${l}.`,tot:(n,d)=>`${n} entradas. Escriba una palabra${d?' o elija una letra':''}.`,res:(n,q)=>`${n} entrada${n>1?'s':''} para «${q}».`,none:q=>`No se encontró nada para <b>${q}</b>. Pruebe solo el comienzo de la palabra, o elija «Todos» y «Ambos».`,ph:'Ej.: agua, casa, y, tatá, kuñã…',loc:'es-ES',PT:'Portugués',ES:'Español',TP:'Tupí antiguo',GN:'Guaraní antiguo'}};
-let LANG='pt';
-try{const u=new URLSearchParams(location.search).get('lang');const s=localStorage.getItem('dic-lang');LANG=u==='es'||u==='pt'?u:s||((navigator.language||'').startsWith('es')?'es':'pt')}catch(e){}
+let LANG=PTI18N.pick(['pt','es']);
 const t_=k=>T[LANG][k];
 const DICTS=[
  {id:'vlb',file:'data/vlb.json',trf:'data/vlb.es.json',sl:'pt',src:'PT',tgt:'TP',book:'Vocabulário na língua brasílica',ed:{pt:'jesuítas do Brasil, c. 1600–1621; 2.ª ed. de C. Drumond, São Paulo, 1952–1953',es:'jesuitas de Brasil, c. 1600–1621; 2.ª ed. de C. Drumond, São Paulo, 1952–1953'}},
  {id:'montoya',file:'data/montoya.json',trf:'data/montoya.pt.json',sl:'es',src:'ES',tgt:'GN',book:'Arte, y bocabulario de la lengua guarani',ed:{pt:'Antonio Ruiz de Montoya, Madri, 1640',es:'Antonio Ruiz de Montoya, Madrid, 1640'}}
 ];
-function setLang(l){LANG=l;try{localStorage.setItem('dic-lang',l)}catch(e){}document.documentElement.classList.toggle('es',l==='es');document.documentElement.lang=l==='es'?'es':'pt-BR';document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));$('#q').placeholder=t_('ph')}
+function setLang(){LANG=PTI18N.pick(['pt','es']);$('#q').placeholder=t_('ph')}
 let D=[],dict='all',dir='all',letter='',shown=0,hits=[],showOrig=true;
 const PAGE=60;
 try{const s=JSON.parse(localStorage.getItem('dic-tg')||'{}');if(s.dir)dir=s.dir;if(s.orig===false)showOrig=false;if(s.q)$('#q').value=s.q}catch(e){}
@@ -220,8 +220,8 @@ $('#orig').addEventListener('change',e=>{showOrig=e.target.checked;run()});
 $('#L').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;letter=b.dataset.l;$('#q').value='';run();window.scrollTo({top:0})});
 $('#more').addEventListener('click',more);
 $('#gal').addEventListener('click',e=>{const a=e.target.closest('a.cd');if(!a)return;e.preventDefault();dict=a.dataset.d;dir='all';letter='';$('#q').value=a.dataset.q;try{history.replaceState(null,'','?q='+encodeURIComponent(a.dataset.q)+'&d='+dict)}catch(x){}run();window.scrollTo({top:0,behavior:'smooth'})});
-document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setLang(b.dataset.lang);if(D.length)run()});
-setLang(LANG);$('#st').textContent=t_('load');
+PTI18N.on(()=>{setLang();if(D.length)run()});
+setLang();$('#st').textContent=t_('load');
 $('#R').addEventListener('click',e=>{const a=e.target.closest('a.x');if(!a)return;$('#q').value=a.dataset.s;dir='src';letter='';run();window.scrollTo({top:0,behavior:'smooth'})});
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);dict=DICTS.some(d=>d.id===h)?h:'all';letter='';run()});
 Promise.all(DICTS.map(d=>Promise.all([fetch(d.file).then(r=>r.json()),fetch(d.trf).then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([rows,tr])=>{for(const r of rows){r.d=d.id;r.tr=tr[r[0]]||'';r.k={pt:fold(r[1]),pm:fold(r[2]),tp:fold(r[3]),tn:fold(r[4]),tr:fold(r.tr),lt:loose(r[3]+' '+r[4])}}return rows})))
