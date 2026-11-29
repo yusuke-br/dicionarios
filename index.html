@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dicionários tupi e guarani</title>
+<meta name="description" content="Busca nos vocabulários antigos de tupi e guarani: Vocabulário na língua brasílica (séc. XVI–XVII) e Montoya, Arte, y bocabulario de la lengua guarani (1640).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sóbrio, filológico, de consulta — um dicionário de bolso, não um cartaz.
+   IDEA: a coluna de um vocabulário antigo: entrada europeia à esquerda, forma indígena abaixo.
+   PICTURE: a própria ferramenta — busca grande e a coluna de verbetes logo abaixo.
+   COLOUR and TYPE: tinta de jenipapo (azul-negro) como faixa, urucum como acento para a língua indígena; Gentium Book Plus + Source Sans 3.
+   LAYOUT: faixa de título curta, busca na borda da faixa, escolha do dicionário, régua de letras, lista de verbetes. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#111417);--ink:light-dark(#17191c,#ebe8e3);--mute:light-dark(#5d6168,#a3a7ad);
+--rule:light-dark(#e3e1dc,#2a2f35);--jen:light-dark(#1d3446,#0c1a25);--jenink:light-dark(#1d3446,#9cc3df);
+--uru:light-dark(#b3261e,#ff8566);--soft:light-dark(#f4f2ee,#1a1e22);--hl:light-dark(#fde7c4,#5a3d12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Gentium Book Plus",Georgia,serif;overflow-x:clip}
+.ui{font-family:"Source Sans 3",system-ui,sans-serif}
+header{background:var(--jen);color:#f3efe8;padding:clamp(24px,4vw,48px) max(5vw,16px) 64px}
+header .in,main,.bar .in{max-width:880px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 8px;font-weight:700;text-wrap:balance}
+header p{margin:0;max-width:64ch;color:#cfd7de;font-size:16px}
+.bar{padding:0 max(5vw,16px);margin-top:-34px;position:sticky;top:0;z-index:5}
+.box{background:var(--bg);border:1px solid var(--rule);border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.14);padding:12px}
+.q{display:flex;gap:8px}
+input[type=search]{flex:1;font:inherit;font-size:20px;padding:10px 14px;min-height:48px;border:1px solid var(--rule);border-radius:8px;background:var(--soft);color:var(--ink)}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--uru);outline-offset:2px}
+.opts{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:10px;font-size:15px}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+.seg button{font:inherit;border:0;background:none;color:var(--ink);padding:8px 12px;min-height:40px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--jenink);color:var(--bg)}
+label.ck{display:inline-flex;gap:6px;align-items:center;min-height:40px;cursor:pointer}
+.letters{display:flex;flex-wrap:wrap;gap:2px;margin-top:8px}
+.letters button{font:600 14px "Source Sans 3",sans-serif;border:0;background:none;color:var(--mute);padding:6px 7px;min-width:32px;min-height:36px;border-radius:6px;cursor:pointer}
+.letters button:hover,.letters button[aria-pressed=true]{background:var(--soft);color:var(--uru)}
+main{padding:22px max(5vw,16px) 60px}
+.status{color:var(--mute);font-size:15px;margin:4px 0 14px}
+.e{padding:14px 0;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px}
+.e .pt{font-weight:700;font-size:18px}
+.e .pt small{font-weight:400;font-style:italic;color:var(--mute);font-size:15px;margin-left:6px}
+.e .tp{grid-column:1;color:var(--uru);font-size:18px}
+.e .tn{grid-column:1;color:var(--jenink);font-size:16px}
+.e .tn::before{content:"‹";color:var(--mute)}.e .tn::after{content:"›";color:var(--mute)}
+.e .pg{grid-row:1;grid-column:2;color:var(--mute);font-size:13px;white-space:nowrap;text-align:right}
+.e .pg b{display:block;font-weight:600;color:var(--jenink)}
+.e a.x{color:inherit;text-decoration:underline;text-decoration-color:var(--mute);text-underline-offset:3px;cursor:pointer}
+mark{background:var(--hl);color:inherit;border-radius:2px}
+.more{display:block;margin:22px auto 0;font:600 16px "Source Sans 3",sans-serif;padding:12px 22px;min-height:44px;border-radius:8px;border:1px solid var(--rule);background:var(--soft);color:var(--ink);cursor:pointer}
+.empty{padding:30px 0;color:var(--mute)}
+.empty b{color:var(--ink)}
+.about{font-size:15px;color:var(--mute);border-top:1px solid var(--rule);margin-top:34px;padding-top:14px}
+.about h2{font:600 16px "Source Sans 3",sans-serif;color:var(--ink);margin:14px 0 4px}
+.about p{margin:0 0 8px;max-width:70ch}
+.about span{font-family:"Gentium Book Plus",serif;color:var(--uru)}
+@media(max-width:600px){.bar{position:static}.letters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.letters button{flex:none}.seg button{padding:8px 9px}input[type=search]{font-size:18px}.e{grid-template-columns:minmax(0,1fr)}.e .pg{grid-row:auto;grid-column:1;text-align:left}.e .pg b{display:inline;margin-right:6px}header{padding-bottom:58px}}
+</style>
+</head>
+<body>
+<header><div class="in">
+<h1>Dicionários tupi e guarani</h1>
+<p class="ui">Vocabulários antigos das línguas gerais, transcritos das fontes. Busque em português, espanhol, tupi ou guarani, com a grafia antiga ou a atual; os acentos não importam.</p>
+</div></header>
+<div class="bar"><div class="in"><div class="box">
+<form class="q" id="f" role="search"><input type="search" id="q" placeholder="Ex.: água, casa, y, tatá, kunhã…" autocomplete="off" aria-label="Buscar nos dicionários"></form>
+<div class="opts ui">
+<span class="seg" id="dk" role="group" aria-label="Dicionário"></span>
+<span class="seg" id="dd" role="group" aria-label="Direção"></span>
+<label class="ck"><input type="checkbox" id="orig" checked> grafia original</label>
+</div>
+<div class="letters" id="L" aria-label="Navegar por letra"></div>
+</div></div></div>
+<main>
+<div class="status ui" id="st" aria-live="polite">Carregando os verbetes…</div>
+<div id="R"></div>
+<button class="more" id="more" hidden>Mostrar mais</button>
+<div class="about ui">
+<p>Em vermelho, a língua indígena como está na fonte; entre ‹ › a forma normalizada (automática e aproximada). As remissões “uide/vide” são clicáveis. A busca aceita variações de grafia: <span>c/k</span>, <span>y/i/ig</span>, <span>j/î</span>, <span>u/v</span>, <span>ç/s</span>.</p>
+<h2>Vocabulário na língua brasílica</h2>
+<p>Português–tupi, anônimo jesuítico (séc. XVI–XVII; atribuído a Leonardo do Vale), segundo a 2.ª edição de Carlos Drumond (São Paulo, 1952–53). Português em ortografia atual, com a grafia original ao lado.</p>
+<h2>Arte, y bocabulario de la lengua guarani</h2>
+<p>Español–guaraní, Antonio Ruiz de Montoya (Madrid, 1640), segundo o exemplar da John Carter Brown Library. Forma guarani atual entre ‹ ›.</p>
+</div>
+</main>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fold=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const loose=s=>fold(s).replace(/ig(?![aeiou])/g,'i').replace(/qu(?=[ei])/g,'k').replace(/[kq]/g,'c').replace(/[yj]/g,'i').replace(/ç/g,'s').replace(/c(?=[ei])/g,'s').replace(/v/g,'u').replace(/([a-z])\1/g,'$1').replace(/h/g,'');
+const DICTS=[
+ {id:'vlb',file:'data/vlb.json',short:'Tupi (VLB)',name:'Vocabulário na língua brasílica',src:'Português',tgt:'Tupi'},
+ {id:'montoya',file:'data/montoya.json',short:'Guarani (Montoya)',name:'Montoya, 1640',src:'Espanhol',tgt:'Guarani'}
+];
+let D=[],dict='all',dir='all',letter='',shown=0,hits=[],showOrig=true;
+const PAGE=60;
+try{const s=JSON.parse(localStorage.getItem('dic-tg')||'{}');if(s.dir)dir=s.dir;if(s.orig===false)showOrig=false;if(s.q)$('#q').value=s.q}catch(e){}
+const h0=location.hash.slice(1);if(DICTS.some(d=>d.id===h0))dict=h0;
+$('#orig').checked=showOrig;
+const save=()=>{try{localStorage.setItem('dic-tg',JSON.stringify({dir,orig:showOrig,q:$('#q').value}))}catch(e){}};
+function cur(){return DICTS.find(d=>d.id===dict)}
+function drawSeg(){
+  $('#dk').innerHTML=[['all','Todos'],...DICTS.map(d=>[d.id,d.short])].map(([v,t])=>`<button type="button" data-v="${v}" aria-pressed="${v===dict}">${esc(t)}</button>`).join('');
+  const c=cur(),a=c?c.src:'PT/ES',b=c?c.tgt:'Tupi/Guarani';
+  $('#dd').innerHTML=[['all','Ambos'],['src',a+' → '+b],['tgt',b+' → '+a]].map(([v,t])=>`<button type="button" data-v="${v}" aria-pressed="${v===dir}">${esc(t)}</button>`).join('');
+  const L=c?[...new Set(D.filter(r=>r.d===c.id).map(r=>r[6]))]:[];
+  $('#L').innerHTML=L.map(l=>`<button type="button" data-l="${esc(l)}" aria-pressed="${l===letter}">${esc(l)}</button>`).join('');
+  $('#L').hidden=!c;
+}
+function hl(text,q){
+  if(!q)return esc(text);
+  const f=fold(text),i=f.indexOf(fold(q));
+  if(i<0||f.length!==text.length)return esc(text);
+  return esc(text.slice(0,i))+'<mark>'+esc(text.slice(i,i+q.length))+'</mark>'+esc(text.slice(i+q.length));
+}
+function xref(t,q){
+  return hl(t,q).replace(/\b([uv]ide\.?\s+|Vid\.?\s+|V\.\s+)((?:[A-ZÀ-ÚÇ][\wÀ-ÿ]*\.?(?:\s+(?:ou|de|da|do|por|com|em|y|o)?\s*)?)+)/g,(m,a,b)=>{
+    const w=b.trim().replace(/<[^>]+>/g,'').replace(/\.$/,'');return a+`<a class="x" data-s="${esc(w)}">${b.trim()}</a> `});
+}
+function card(r,q){
+  const [id,pt,pm,tp,tn,pg]=r;
+  const ptO=showOrig&&pm!==pt?`<small>${hl(pt,q)}</small>`:'';
+  const tpL=showOrig?`<div class="tp">${xref(tp,q)}</div>`:'';
+  const tnL=tn&&(!showOrig||tn!==tp)?`<div class="tn">${xref(tn,q)}</div>`:'';
+  const src=dict==='all'?`<b>${esc(DICTS.find(d=>d.id===r.d).short)}</b>`:'';
+  return `<div class="e"><div class="pt">${hl(pm,q)}${ptO}</div><div class="pg">${src}${esc(pg)}</div>${tpL}${tnL}</div>`;
+}
+function score(r,qf,ql){
+  const K=r.k;let best=9;
+  const test=(s,q,base)=>{if(!q)return;const i=s.indexOf(q);if(i<0)return;
+    let v=base+3;if(i===0)v=base+(s.length===q.length||/[^a-z]/.test(s[q.length]||' ')?0:1);else if(/[^a-z]/.test(s[i-1]))v=base+2;best=Math.min(best,v)};
+  if(dir!=='tgt'){test(K.pm,qf,0);test(K.pt,qf,0)}
+  if(dir!=='src'){test(K.tn,qf,0);test(K.tp,qf,0);test(K.lt,ql,0.5)}
+  return best;
+}
+function run(){
+  const q=$('#q').value.trim();save();drawSeg();
+  const pool=dict==='all'?D:D.filter(r=>r.d===dict);
+  if(!q){
+    hits=letter&&dict!=='all'?pool.filter(r=>r[6]===letter):[];
+    $('#st').textContent=hits.length?`${hits.length.toLocaleString('pt-BR')} verbetes na letra ${letter}.`:`${pool.length.toLocaleString('pt-BR')} verbetes. Digite uma palavra${dict!=='all'?' ou escolha uma letra':''}.`;
+  }else{
+    const qf=fold(q),ql=loose(q);
+    hits=[];for(const r of pool){const s=score(r,qf,ql);if(s<9)hits.push([s,r])}
+    hits.sort((a,b)=>a[0]-b[0]||a[1][2].length-b[1][2].length||a[1][0]-b[1][0]);hits=hits.map(h=>h[1]);
+    $('#st').textContent=hits.length?`${hits.length.toLocaleString('pt-BR')} verbete${hits.length>1?'s':''} para “${q}”.`:'';
+  }
+  shown=0;$('#R').innerHTML='';
+  if(q&&!hits.length){$('#R').innerHTML=`<div class="empty ui">Nada encontrado para <b>${esc(q)}</b>. Tente só o começo da palavra, ou escolha “Todos” e “Ambos”.</div>`}
+  more();
+}
+function more(){
+  const q=$('#q').value.trim();
+  $('#R').insertAdjacentHTML('beforeend',hits.slice(shown,shown+PAGE).map(r=>card(r,q)).join(''));
+  shown+=PAGE;$('#more').hidden=shown>=hits.length;
+}
+let t;$('#q').addEventListener('input',()=>{clearTimeout(t);t=setTimeout(()=>{letter='';run()},160)});
+$('#f').addEventListener('submit',e=>{e.preventDefault();run()});
+$('#dk').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;dict=b.dataset.v;letter='';try{history.replaceState(null,'',dict==='all'?location.pathname:'#'+dict)}catch(x){}run()});
+$('#dd').addEventListener('click',e=>{const b=e.target.closest('button');if(b){dir=b.dataset.v;run()}});
+$('#orig').addEventListener('change',e=>{showOrig=e.target.checked;run()});
+$('#L').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;letter=b.dataset.l;$('#q').value='';run();window.scrollTo({top:0})});
+$('#more').addEventListener('click',more);
+$('#R').addEventListener('click',e=>{const a=e.target.closest('a.x');if(!a)return;$('#q').value=a.dataset.s;dir='src';letter='';run();window.scrollTo({top:0,behavior:'smooth'})});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);dict=DICTS.some(d=>d.id===h)?h:'all';letter='';run()});
+Promise.all(DICTS.map(d=>fetch(d.file).then(r=>r.json()).then(rows=>{for(const r of rows){r.d=d.id;r.k={pt:fold(r[1]),pm:fold(r[2]),tp:fold(r[3]),tn:fold(r[4]),lt:loose(r[3]+' '+r[4])}}return rows})))
+ .then(all=>{D=all.flat();if(!$('#q').value&&dict!=='all')letter=D.find(r=>r.d===dict)[6];run()})
+ .catch(()=>{$('#st').textContent='Não foi possível carregar os verbetes.'});
+}
+</script>
+</body>
+</html>
