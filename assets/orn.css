@@ -27,3 +27,16 @@ body>header{padding-bottom:max(56px,var(--hpb,56px))}
 /* filete duplo dos livros antigos, para separar seções */
 hr.filete{border:0;height:5px;border-top:1px solid var(--orn);border-bottom:2px solid var(--orn);opacity:.55;margin:34px auto;max-width:520px}
 @media print{body>header::after{display:none}}
+/* barra de navegação do topo (todas as páginas) */
+.topo{background:#0f171d;color:#e9dcc0;font:600 14.5px/1.2 "Source Sans 3",system-ui,sans-serif;border-bottom:1px solid rgba(212,166,74,.38);position:relative;z-index:6}
+.topo .in{max-width:var(--wrap,1240px);margin:0 auto;padding:0 var(--gut,max(4vw,16px));display:flex;align-items:center;gap:4px 18px;flex-wrap:wrap;min-height:46px;box-sizing:content-box}
+.topo .marca{font:400 20px/1 "IM Fell DW Pica",Georgia,serif;color:#f3ead7;text-decoration:none;margin-right:auto;padding:6px 0;letter-spacing:.01em}
+.topo ul{display:flex;flex-wrap:wrap;gap:2px;list-style:none;margin:0;padding:0}.topo li{flex:none}
+.topo a{color:#d9cfbd;text-decoration:none}
+.topo ul a{display:inline-block;padding:13px 10px 11px;border-bottom:2px solid transparent}
+.topo ul a:hover{color:#fff;border-bottom-color:rgba(212,166,74,.5)}
+.topo ul a[aria-current]{color:var(--gilt);border-bottom-color:var(--gilt)}
+.topo a:focus-visible{outline:2px solid var(--gilt);outline-offset:2px}
+html:not(.i18n) .topo .L-es{display:none}
+@media(max-width:760px){.topo .in{padding:0;gap:0;display:block}.topo .marca{display:none}.topo ul{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:0 8px}.topo ul a{white-space:nowrap;padding:12px 9px 10px}}
+@media print{.topo{display:none}}

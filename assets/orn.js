@@ -33,5 +33,7 @@
       if (parts.length) parts.forEach(capitular); else capitular(p);
     });
   }
+  function navAtual(){var a=document.querySelector('.topo [aria-current]');if(a&&a.scrollIntoView&&window.innerWidth<760)try{a.scrollIntoView({inline:'center',block:'nearest'})}catch(e){}}
+  var _r=run; run=function(){_r();navAtual()};
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run); else run();
 })();
