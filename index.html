@@ -52,6 +52,7 @@ main{padding:22px max(5vw,16px) 60px}
 .e .tp{grid-column:1;color:var(--uru);font-size:18px}
 .e .tn{grid-column:1;color:var(--jenink);font-size:16px}
 .e .tn::before{content:"‹";color:var(--mute)}.e .tn::after{content:"›";color:var(--mute)}
+.e .cite{grid-column:1/-1;font-size:13px;color:var(--mute);margin-top:4px}.e .cite a{color:inherit}.e .cite i{font-style:italic}
 .e .pg{grid-row:1;grid-column:2;color:var(--mute);font-size:13px;white-space:nowrap;text-align:right}
 .e .pg b{display:block;font-weight:600;color:var(--jenink)}
 .e a.x{color:inherit;text-decoration:underline;text-decoration-color:var(--mute);text-underline-offset:3px;cursor:pointer}
@@ -66,7 +67,8 @@ html:not(.es) .L-es,html.es .L-pt{display:none}
 .lang{display:flex;gap:4px;justify-content:flex-end;margin:-8px 0 6px}.lang button{font:600 14px "Source Sans 3",sans-serif;background:none;border:1px solid rgba(255,255,255,.35);color:#cfd7de;border-radius:6px;padding:6px 10px;min-height:36px;cursor:pointer}.lang button[aria-pressed=true]{background:#f3efe8;color:#1d3446}
 .e .tr{grid-column:1;color:var(--mute);font-size:15px}.e .tr i{font-style:normal;font-size:12px;letter-spacing:.04em;margin-right:6px;text-transform:uppercase}
 .about span.ex{font-family:"Gentium Book Plus",serif;color:var(--uru)}
-@media(max-width:600px){.bar{position:static}.letters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.letters button{flex:none}.seg button{padding:8px 9px}input[type=search]{font-size:18px}.e{grid-template-columns:minmax(0,1fr)}.e .pg{grid-row:auto;grid-column:1;text-align:left}.e .pg b{display:inline;margin-right:6px}header{padding-bottom:58px}}
+@media(max-width:600px){.bar{position:static}.letters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.letters button{flex:none}.seg button{padding:8px 9px}input[type=search]{font-size:18px}.e{grid-template-columns:minmax(0,1fr)}.e .cite{grid-column:1/-1;font-size:13px;color:var(--mute);margin-top:4px}.e .cite a{color:inherit}.e .cite i{font-style:italic}
+.e .pg{grid-row:auto;grid-column:1;text-align:left}.e .pg b{display:inline;margin-right:6px}header{padding-bottom:58px}}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -113,8 +115,8 @@ let LANG='pt';
 try{const u=new URLSearchParams(location.search).get('lang');const s=localStorage.getItem('dic-lang');LANG=u==='es'||u==='pt'?u:s||((navigator.language||'').startsWith('es')?'es':'pt')}catch(e){}
 const t_=k=>T[LANG][k];
 const DICTS=[
- {id:'vlb',file:'data/vlb.json',trf:'data/vlb.es.json',sl:'pt',src:'PT',tgt:'TP'},
- {id:'montoya',file:'data/montoya.json',trf:'data/montoya.pt.json',sl:'es',src:'ES',tgt:'GN'}
+ {id:'vlb',file:'data/vlb.json',trf:'data/vlb.es.json',sl:'pt',src:'PT',tgt:'TP',book:'Vocabulário na língua brasílica',ed:{pt:'jesuítas do Brasil, c. 1600–1621; 2.ª ed. de C. Drumond, São Paulo, 1952–1953',es:'jesuitas de Brasil, c. 1600–1621; 2.ª ed. de C. Drumond, São Paulo, 1952–1953'}},
+ {id:'montoya',file:'data/montoya.json',trf:'data/montoya.pt.json',sl:'es',src:'ES',tgt:'GN',book:'Arte, y bocabulario de la lengua guarani',ed:{pt:'Antonio Ruiz de Montoya, Madri, 1640',es:'Antonio Ruiz de Montoya, Madrid, 1640'}}
 ];
 function setLang(l){LANG=l;try{localStorage.setItem('dic-lang',l)}catch(e){}document.documentElement.classList.toggle('es',l==='es');document.documentElement.lang=l==='es'?'es':'pt-BR';document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));$('#q').placeholder=t_('ph')}
 let D=[],dict='all',dir='all',letter='',shown=0,hits=[],showOrig=true;
@@ -151,7 +153,8 @@ function card(r,q){
   const tpL=showOrig?`<div class="tp">${xref(tp,q)}</div>`:'';
   const tnL=tn&&(!showOrig||tn!==tp)?`<div class="tn">${xref(tn,q)}</div>`:'';
   const src=dict==='all'?`<b>${esc(t_(dd.tgt))}</b>`:'';
-  return `<div class="e">${head.replace(/^(<div class="pt">[\s\S]*?<\/div>)/,'$1'+`<div class="pg">${src}${esc(pg)}</div>`)}${tpL}${tnL}</div>`;
+  const cite=`<div class="cite ui">${LANG==='es'?'Fuente':'Fonte'}: <a href="biblioteca/#${dd.id}"><i>${esc(dd.book)}</i></a> (${esc(dd.ed[LANG])}), ${esc(pg)}${tr?` · <span>${LANG==='es'?'traducción hecha para este sitio':'tradução feita para este site'}</span>`:''}</div>`;
+  return `<div class="e">${head.replace(/^(<div class="pt">[\s\S]*?<\/div>)/,'$1'+`<div class="pg">${src}${esc(pg)}</div>`)}${tpL}${tnL}${cite}</div>`;
 }
 function score(r,qf,ql){
   const K=r.k;let best=9;
