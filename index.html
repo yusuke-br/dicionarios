@@ -67,13 +67,14 @@ html:not(.es) .L-es,html.es .L-pt{display:none}
 .e .tr{grid-column:1;color:var(--mute);font-size:15px}.e .tr i{font-style:normal;font-size:12px;letter-spacing:.04em;margin-right:6px;text-transform:uppercase}
 .about span.ex{font-family:"Gentium Book Plus",serif;color:var(--uru)}
 @media(max-width:600px){.bar{position:static}.letters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.letters button{flex:none}.seg button{padding:8px 9px}input[type=search]{font-size:18px}.e{grid-template-columns:minmax(0,1fr)}.e .pg{grid-row:auto;grid-column:1;text-align:left}.e .pg b{display:inline;margin-right:6px}header{padding-bottom:58px}}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
 <header><div class="in">
 <div class="lang ui" role="group" aria-label="Idioma / Idioma"><button type="button" data-lang="pt">Português</button><button type="button" data-lang="es">Español</button></div>
 <h1><span class="L-pt">Dicionários de tupi antigo e guarani antigo</span><span class="L-es" lang="es">Diccionarios de tupí antiguo y guaraní antiguo</span></h1>
-<p class="ui"><span class="L-pt">Vocabulários de tupi antigo (língua brasílica) e de guarani antigo, transcritos das fontes jesuíticas dos séculos XVI e XVII. Busque em português, espanhol, tupi ou guarani, com a grafia antiga ou a atual; os acentos não importam. <a href="sobre.html" style="color:#fff;text-underline-offset:3px">Sobre o projeto e as fontes</a>.</span><span class="L-es" lang="es">Vocabularios de tupí antiguo (lengua brasílica) y de guaraní antiguo, transcritos de las fuentes jesuíticas de los siglos XVI y XVII. Busque en portugués, español, tupí o guaraní, con la grafía antigua o la actual; los acentos no importan. <a href="sobre.html#es" style="color:#fff;text-underline-offset:3px">Sobre el proyecto y las fuentes</a>.</span></p>
+<p class="ui"><span class="L-pt">Vocabulários de tupi antigo (língua brasílica) e de guarani antigo, transcritos das fontes jesuíticas dos séculos XVI e XVII. Busque em português, espanhol, tupi ou guarani, com a grafia antiga ou a atual; os acentos não importam. <a href="sobre.html" style="color:#fff;text-underline-offset:3px">Sobre o projeto e as fontes</a> · <a href="biblioteca/" style="color:#fff;text-underline-offset:3px">Biblioteca: livros para ler online e baixar</a>.</span><span class="L-es" lang="es">Vocabularios de tupí antiguo (lengua brasílica) y de guaraní antiguo, transcritos de las fuentes jesuíticas de los siglos XVI y XVII. Busque en portugués, español, tupí o guaraní, con la grafía antigua o la actual; los acentos no importan. <a href="sobre.html#es" style="color:#fff;text-underline-offset:3px">Sobre el proyecto y las fuentes</a> · <a href="biblioteca/" style="color:#fff;text-underline-offset:3px">Biblioteca: libros para leer en línea y descargar</a>.</span></p>
 </div></header>
 <div class="bar"><div class="in"><div class="box">
 <form class="q" id="f" role="search"><input type="search" id="q" placeholder="Ex.: água, casa, y, tatá, kunhã…" autocomplete="off" aria-label="Buscar nos dicionários"></form>
@@ -91,6 +92,7 @@ html:not(.es) .L-es,html.es .L-pt{display:none}
 <div class="about ui">
 <p><b><span class="L-pt">Ler os dicionários por letra:</span><span class="L-es" lang="es">Leer los diccionarios por letra:</span></b> <a href="tupi-antigo/" style="color:var(--jenink)"><span class="L-pt">Tupi antigo</span><span class="L-es" lang="es">Tupí antiguo</span> (Vocabulário na língua brasílica)</a> · <a href="guarani-antigo/" style="color:var(--jenink)"><span class="L-pt">Guarani antigo</span><span class="L-es" lang="es">Guaraní antiguo</span> (Montoya, 1640)</a></p>
 <noscript><p>A busca precisa de JavaScript. Você pode ler os dicionários de <a href="tupi-antigo/">tupi antigo</a> e de <a href="guarani-antigo/">guarani antigo</a> letra por letra.</p></noscript>
+<p><a href="biblioteca/" style="color:var(--jenink);font-weight:600"><span class="L-pt">Biblioteca: catecismos, vocabulários e gramáticas para ler online e baixar (EPUB, PDF, StarDict) →</span><span class="L-es" lang="es">Biblioteca: catecismos, vocabularios y gramáticas para leer en línea y descargar (EPUB, PDF, StarDict) →</span></a></p>
 <p><a href="sobre.html" style="color:var(--jenink);font-weight:600"><span class="L-pt">Como estes dicionários foram feitos, fontes e contato →</span><span class="L-es" lang="es">Cómo se hicieron estos diccionarios, fuentes y contacto →</span></a></p>
 <p><span class="L-pt">Em vermelho, a língua indígena como está na fonte; entre ‹ › a forma normalizada (automática e aproximada). Em cinza, a tradução para o outro idioma (feita para este site). As remissões “uide/vide” são clicáveis. A busca aceita variações de grafia:</span><span class="L-es" lang="es">En rojo, la lengua indígena tal como está en la fuente; entre ‹ › la forma normalizada (automática y aproximada). En gris, la traducción al otro idioma (hecha para este sitio). Las remisiones «uide/vide» son clicables. La búsqueda acepta variantes de grafía:</span> <span class="ex">c/k</span>, <span class="ex">y/i/ig</span>, <span class="ex">j/î</span>, <span class="ex">u/v</span>, <span class="ex">ç/s</span>.</p>
 <h2><span class="L-pt">Tupi antigo</span><span class="L-es" lang="es">Tupí antiguo</span>: Vocabulário na língua brasílica</h2>
@@ -103,7 +105,7 @@ html:not(.es) .L-es,html.es .L-pt{display:none}
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fold=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const fold=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/['’ʼ]/g,'').toLowerCase();
 const loose=s=>fold(s).replace(/ig(?![aeiou])/g,'i').replace(/qu(?=[ei])/g,'k').replace(/[kq]/g,'c').replace(/[yj]/g,'i').replace(/ç/g,'s').replace(/c(?=[ei])/g,'s').replace(/v/g,'u').replace(/([a-z])\1/g,'$1').replace(/h/g,'');
 const T={pt:{all:'Todos',both:'Ambos',load:'Carregando os verbetes…',nload:'Não foi possível carregar os verbetes.',inl:(n,l)=>`${n} verbetes na letra ${l}.`,tot:(n,d)=>`${n} verbetes. Digite uma palavra${d?' ou escolha uma letra':''}.`,res:(n,q)=>`${n} verbete${n>1?'s':''} para “${q}”.`,none:q=>`Nada encontrado para <b>${q}</b>. Tente só o começo da palavra, ou escolha “Todos” e “Ambos”.`,ph:'Ex.: água, casa, y, tatá, kunhã…',loc:'pt-BR',PT:'Português',ES:'Espanhol',TP:'Tupi antigo',GN:'Guarani antigo'},
  es:{all:'Todos',both:'Ambos',load:'Cargando las entradas…',nload:'No se pudieron cargar las entradas.',inl:(n,l)=>`${n} entradas en la letra ${l}.`,tot:(n,d)=>`${n} entradas. Escriba una palabra${d?' o elija una letra':''}.`,res:(n,q)=>`${n} entrada${n>1?'s':''} para «${q}».`,none:q=>`No se encontró nada para <b>${q}</b>. Pruebe solo el comienzo de la palabra, o elija «Todos» y «Ambos».`,ph:'Ej.: agua, casa, y, tatá, kuñã…',loc:'es-ES',PT:'Portugués',ES:'Español',TP:'Tupí antiguo',GN:'Guaraní antiguo'}};
@@ -118,7 +120,7 @@ function setLang(l){LANG=l;try{localStorage.setItem('dic-lang',l)}catch(e){}docu
 let D=[],dict='all',dir='all',letter='',shown=0,hits=[],showOrig=true;
 const PAGE=60;
 try{const s=JSON.parse(localStorage.getItem('dic-tg')||'{}');if(s.dir)dir=s.dir;if(s.orig===false)showOrig=false;if(s.q)$('#q').value=s.q}catch(e){}
-try{const u=new URLSearchParams(location.search);if(u.get('q'))$('#q').value=u.get('q');const ud=u.get('d');if(ud&&['vlb','montoya'].includes(ud))dict=ud}catch(e){}
+try{const u=new URLSearchParams(location.search);if(u.get('q'))$('#q').value=u.get('q');const ud=u.get('d');if(ud&&['vlb','montoya'].includes(ud))dict=ud;const ux=u.get('dir');if(['all','src','tgt'].includes(ux))dir=ux}catch(e){}
 const h0=location.hash.slice(1);if(DICTS.some(d=>d.id===h0))dict=h0;
 $('#orig').checked=showOrig;
 const save=()=>{try{localStorage.setItem('dic-tg',JSON.stringify({dir,orig:showOrig,q:$('#q').value}))}catch(e){}};
