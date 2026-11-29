@@ -74,6 +74,20 @@ mark{background:var(--hl);color:inherit;border-radius:2px}
 @media(max-width:600px){.bar{position:relative}.cards{grid-template-columns:1fr 1fr;gap:10px}.cd .w{font-size:20px}.cd .g{font-size:15px}.cd .tx{padding:8px 10px 12px}.letters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.letters button{flex:none}.seg button{padding:8px 9px}input[type=search]{font-size:18px}.e{grid-template-columns:minmax(0,1fr)}.e .cite{grid-column:1/-1;font-size:13px;color:var(--mute);margin-top:4px}.e .cite a{color:inherit}.e .cite i{font-style:italic}
 .e .pg{grid-row:auto;grid-column:1;text-align:left}.e .pg b{display:inline;margin-right:6px}header{padding-bottom:58px}}
 [hidden]{display:none!important}
+/* largura fluida: acompanha a tela, com limite de leitura */
+:root{--wrap:1240px;--gut:max(4vw,16px)}
+@media(min-width:1700px){:root{--wrap:1480px}}
+header{padding-left:var(--gut);padding-right:var(--gut)}
+.bar{padding:0 var(--gut)}
+main{max-width:none;padding:22px var(--gut) 60px}
+header .in,.bar .in,main>*{max-width:var(--wrap);margin-left:auto;margin-right:auto}
+header p{max-width:72ch}
+main>.status,main>.gal,main>.about{margin-left:auto;margin-right:auto}
+@media(min-width:1100px){#R{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:44px}#R>.more,#R>.empty,#R>:not(.e){grid-column:1/-1}}
+@media(min-width:1700px){#R{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.cards{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+@media(max-width:600px){.cards{grid-template-columns:1fr 1fr}}
+
 .gal{margin:8px 0 10px}
 .gal h2{font:400 clamp(26px,3.4vw,34px)/1.1 "IM Fell DW Pica",Georgia,serif;margin:0 0 4px}
 .gal>p{color:var(--mute);margin:0 0 16px;max-width:62ch;font-size:16px}
