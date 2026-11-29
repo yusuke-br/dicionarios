@@ -26,7 +26,7 @@ header a{color:#cfd7de;font-size:15px;text-decoration:none}header a:hover{text-d
 h1{font-size:clamp(28px,4.4vw,42px);line-height:1.08;margin:10px 0 8px;font-weight:700;text-wrap:balance}
 header p{margin:0;color:#cfd7de;font-size:16px;max-width:70ch}
 .lang{display:flex;gap:4px;justify-content:flex-end}.lang button{font:600 14px "Source Sans 3",sans-serif;background:none;border:1px solid rgba(255,255,255,.35);color:#cfd7de;border-radius:6px;padding:6px 10px;min-height:36px;cursor:pointer}.lang button[aria-pressed=true]{background:#f3efe8;color:#1d3446}
-html:not(.es) .L-es,html.es .L-pt{display:none}
+
 .bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule);padding:10px max(5vw,16px)}
 .bar .in{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
 .seg{display:inline-flex;border:1px solid var(--rule);border-radius:8px;overflow:hidden}
@@ -79,6 +79,7 @@ details.toc a{color:var(--ink);text-decoration:none}details.toc a:hover{text-dec
 .proto{background:var(--soft);border:1px solid var(--rule);border-radius:10px;padding:12px 16px;font:15px/1.5 "Source Sans 3",sans-serif;margin:0 0 14px;max-width:80ch}
 @media (max-width:720px){.bar{position:static}.bar .lbl{display:none}.pr,.colh{grid-template-columns:1fr;gap:6px}.pr .c2{padding-left:12px;border-left:3px solid var(--rule)}.colh span:last-child{display:none}}
 </style>
+<link rel="stylesheet" href="/assets/i18n.css"><script src="/assets/i18n.js"></script>
 </head>
 <body class="colors both">
 <header><div class="in">
@@ -103,16 +104,15 @@ details.toc a{color:var(--ink);text-decoration:none}details.toc a:hover{text-dec
 <script>
 (()=>{
 const H=document.documentElement,B=document.body,tip=document.getElementById('tip');let cur=null;
-let L='pt';try{const u=new URLSearchParams(location.search).get('lang');L=u==='es'||u==='pt'?u:(localStorage.getItem('dic-lang')||((navigator.language||'').startsWith('es')?'es':'pt'))}catch(e){}
-const setL=l=>{L=l;H.classList.toggle('es',l==='es');H.lang=l==='es'?'es':'pt-BR';document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));try{localStorage.setItem('dic-lang',l)}catch(e){};hide()};
-document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setL(b.dataset.lang)});
+let L=PTI18N.pick(['pt','es']);
+const setL=()=>{L=PTI18N.pick(['pt','es']);hide()};PTI18N.on(setL);
 // modo de texto
 let M='both';try{M=localStorage.getItem('bet-mode')||'both'}catch(e){}
 const setM=m=>{M=m;B.classList.toggle('both',m==='both');B.classList.toggle('mod',m==='mod');document.querySelectorAll('#mode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));try{localStorage.setItem('bet-mode',m)}catch(e){}};
 document.getElementById('mode').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setM(b.dataset.m)});
 const col=document.getElementById('col');try{col.checked=localStorage.getItem('bet-col')!=='0'}catch(e){}
 const setC=()=>{B.classList.toggle('colors',col.checked);try{localStorage.setItem('bet-col',col.checked?'1':'0')}catch(e){}};col.addEventListener('change',setC);
-setL(L);setM(M);setC();
+setM(M);setC();
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 // monta o HTML de um texto com trechos coloridos (sp) e palavras com glosa (gl)
 function mark(t,sp,gl,n){

@@ -24,7 +24,7 @@ header a{color:#cfd7de;font-size:15px;text-decoration:none}header a:hover{text-d
 h1{font-size:clamp(32px,5vw,46px);line-height:1.05;margin:10px 0 8px;font-weight:700;text-wrap:balance}
 header p{margin:0;color:#cfd7de;font-size:16px;max-width:62ch}
 .lang{display:flex;gap:4px;justify-content:flex-end}.lang button{font:600 14px "Source Sans 3",sans-serif;background:none;border:1px solid rgba(255,255,255,.35);color:#cfd7de;border-radius:6px;padding:6px 10px;min-height:36px;cursor:pointer}.lang button[aria-pressed=true]{background:#f3efe8;color:#1d3446}
-html:not(.es) .L-es,html.es .L-pt{display:none}
+
 main{padding:28px max(5vw,16px) 64px}
 h2{font:600 14px "Source Sans 3",sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);margin:36px 0 10px}
 .book{border-top:1px solid var(--rule);padding:22px 0}
@@ -42,6 +42,7 @@ h2{font:600 14px "Source Sans 3",sans-serif;letter-spacing:.07em;text-transform:
 .note{background:var(--soft);border:1px solid var(--rule);border-radius:12px;padding:14px 18px;font:15px/1.5 "Source Sans 3",sans-serif;margin:30px 0 0}
 .note p{margin:0 0 6px}
 </style>
+<link rel="stylesheet" href="/assets/i18n.css"><script src="/assets/i18n.js"></script>
 </head>
 <body>
 <header><div class="in">
@@ -142,9 +143,7 @@ h2{font:600 14px "Source Sans 3",sans-serif;letter-spacing:.07em;text-transform:
 </div>
 </main>
 <script>
-{const H=document.documentElement;let L='pt';try{const u=new URLSearchParams(location.search).get('lang');L=u==='es'||u==='pt'?u:(localStorage.getItem('dic-lang')||((navigator.language||'').startsWith('es')?'es':'pt'))}catch(e){}
-const set=l=>{H.classList.toggle('es',l==='es');H.lang=l==='es'?'es':'pt-BR';document.title=l==='es'?'Biblioteca de tupí antiguo y guaraní antiguo — libros para leer en línea y descargar':'Biblioteca de tupi antigo e guarani antigo — livros para ler online e baixar';document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));try{localStorage.setItem('dic-lang',l)}catch(e){}};
-set(L);document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button');if(b)set(b.dataset.lang)});}
+{const T={pt:'Biblioteca de tupi antigo e guarani antigo — livros para ler online e baixar',es:'Biblioteca de tupí antiguo y guaraní antiguo — libros para leer en línea y descargar'};const t=()=>{document.title=T[PTI18N.pick(['pt','es'])]};PTI18N.on(t);t();}
 </script>
 </body>
 </html>
