@@ -86,8 +86,9 @@ html:not(.es) .L-es,html.es .L-pt{display:none}
 .cd .w{display:block;color:var(--uru);font-size:24px;line-height:1.1}
 .cd .g{display:block;font-size:16px;margin-top:2px}
 .cd .s{display:block;font:13px/1.35 "Source Sans 3",sans-serif;color:var(--mute);margin-top:6px}
-@media (prefers-color-scheme:dark){.cd .im,.orn{mix-blend-mode:normal;filter:invert(.9) sepia(.3);background-color:transparent}}
-:root[data-theme=dark] .cd .im{mix-blend-mode:normal;filter:invert(.9) sepia(.3)}
+@media (prefers-color-scheme:dark){.cd .im{mix-blend-mode:normal;background-color:#efe4cc;border-radius:6px;box-shadow:inset 0 0 0 6px #efe4cc}}
+:root[data-theme=dark] .cd .im{mix-blend-mode:normal;background-color:#efe4cc;border-radius:6px}
+
 @media(max-width:600px){.cards{grid-template-columns:1fr 1fr;gap:10px}.cd .im{margin:6px 6px 0}}
 .cred{font:13px/1.5 "Source Sans 3",sans-serif;color:var(--mute);border-top:1px solid var(--rule);margin-top:26px;padding-top:12px}.cred a{color:inherit}
 </style>
