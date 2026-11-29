@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dicionarios.rubito.com.br/sitemap.xml
