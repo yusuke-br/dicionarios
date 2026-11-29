@@ -62,6 +62,7 @@ body.colors .a.hl{outline:2px solid var(--ink);outline-offset:1px}
 #tip .tw{font:700 18px "Gentium Book Plus",serif;color:var(--jenink)}
 #tip .s{font-size:14px;color:var(--mute);margin:2px 0 6px}
 #tip .s b{color:var(--uru);font-weight:600}
+#tip .gs{font-size:12px;color:var(--mute);margin-top:6px}
 #tip .lk{display:inline-block;margin-top:8px;font-weight:600;color:var(--jenink);text-decoration:none}#tip .lk:hover{text-decoration:underline}
 .w{cursor:pointer}
 .sec .hm{display:none}body.mod .sec .ho{display:none}body.mod .sec .hm{display:inline}
@@ -154,9 +155,9 @@ function show(el){const g=G[el.dataset.g];cur=el;
   if(g){const parts=g[0].split(' + ').filter(x=>!/^-|-$/.test(x.trim())).map(x=>x.replace(/[()]/g,'').trim()).filter(x=>x.length>2);
     if(parts.length)root=parts.sort((a,b)=>b.length-a.length)[0]}
   const q=encodeURIComponent(root);
-  const link=`<a class="lk" href="../?d=vlb&dir=tgt&q=${q}${L==='es'?'&lang=es':''}">${L==='es'?'Buscar en el diccionario':'Procurar no dicionário'} →</a>`;
+  const link=`<a class="lk" href="../?d=vlb&dir=tgt&q=${q}${L==='es'?'&lang=es':''}">${L==='es'?'Buscar en el <i>Vocabulário na língua brasílica</i>':'Procurar no <i>Vocabulário na língua brasílica</i>'} →</a>`;
   if(g){const gl=L==='es'?g[2]:g[1];
-    tip.innerHTML=`<div class="tw">${esc(word)}</div><div class="s">${esc(g[0]).replace(/(^|\s)([-\w'ĩẽũỹõãâêîôûŷ]+-|-[\w'ĩẽũỹõãâêîôûŷ()]+)/g,'$1<b>$2</b>')}</div><div>${esc(gl)}</div>${link}`}
+    tip.innerHTML=`<div class="tw">${esc(word)}</div><div class="s">${esc(g[0]).replace(/(^|\s)([-\w'ĩẽũỹõãâêîôûŷ]+-|-[\w'ĩẽũỹõãâêîôûŷ()]+)/g,'$1<b>$2</b>')}</div><div>${esc(gl)}</div><div class="gs">${L==='es'?'Explicación preparada para este sitio.':'Explicação preparada para este site.'}</div>${link}`}
   else tip.innerHTML=`<div class="tw">${esc(word)}</div><div class="s">${L==='es'?'Sin explicación todavía.':'Ainda sem explicação.'}</div>${link}`;
   tip.style.display='block';const r=el.getBoundingClientRect(),w=tip.offsetWidth;
   let x=r.left+scrollX+r.width/2-w/2;x=Math.max(8+scrollX,Math.min(x,scrollX+innerWidth-w-8));
