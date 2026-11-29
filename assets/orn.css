@@ -1,0 +1,29 @@
+/* PORTAL DO TUPI — ornamentos tipográficos tirados dos próprios livros (domínio público):
+   capitulares e cabeções de Marcgrave & Piso, Historia naturalis Brasiliae (Leiden/Amsterdã, 1648),
+   de Antonio de Araújo, Catecismo na lingoa brasilica (Lisboa, 1618) e de Claude d'Abbeville (Paris, 1614);
+   vinhetas de Araújo 1618, Insaurralde 1759 e Figueira 1687. Cada ornamento é uma máscara:
+   no papel, tinta vermelha (rubrica); no modo escuro, douração. Ver /gravuras.html. */
+:root{--orn:light-dark(#9e2a17,#d4a64a);--capink:light-dark(#211b14,#d9a94b);--gilt:#d4a64a}
+.orn,.cab,.fecho,.flor{display:block;background:var(--orn);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.cab{--m:url(../img/orn/cab-1.webp);aspect-ratio:677/150;width:min(100%,460px);margin:0 auto 14px}
+.cab.c2{--m:url(../img/orn/cab-2.webp);aspect-ratio:608/150}
+.cab.c3{--m:url(../img/orn/cab-3.webp);aspect-ratio:619/150}
+.cab.c7{--m:url(../img/orn/cab-7.webp);aspect-ratio:434/150;width:min(100%,300px)}
+.fecho{--m:url(../img/orn/fecho-cesto.webp);aspect-ratio:503/300;width:clamp(96px,14vw,150px);margin:40px auto 8px}
+.fecho.lampe{--m:url(../img/orn/fecho-lampe.webp);aspect-ratio:659/260;width:clamp(150px,22vw,240px)}
+.fecho.vaso{--m:url(../img/orn/fecho-vaso.webp);aspect-ratio:417/260;width:clamp(90px,12vw,130px)}
+.fecho.mascarao{--m:url(../img/orn/fecho-mascarao.webp);aspect-ratio:313/300;width:clamp(80px,10vw,110px)}
+.orn.vaso{--m:url(../img/orn/fecho-vaso.webp)}.orn.cesto{--m:url(../img/orn/fecho-cesto.webp)}.orn.lampe{--m:url(../img/orn/fecho-lampe.webp)}.orn.mascarao{--m:url(../img/orn/fecho-mascarao.webp)}
+/* capitular xilogravada: a letra continua no texto (transparente), a gravura é a máscara */
+.cap{float:left;width:4.1em;height:4.1em;margin:.28em .5em 0 0;color:transparent;background:var(--capink);
+  -webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;line-height:1;font-size:1em;user-select:text}
+.capt{float:left;font:400 4.3em/.8 "IM Fell DW Pica",Georgia,serif;color:var(--orn);margin:.08em .1em 0 0}
+@supports not ((mask:url(x)) or (-webkit-mask:url(x))){.cap{color:var(--orn);background:none;font:400 3em/.9 "IM Fell DW Pica",serif}}
+/* encadernação: o cabeçalho escuro recebe um friso dourado (cabeção de Marcgrave repetido) */
+body>header{position:relative}
+body>header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22px;opacity:.9;
+  background:var(--gilt)!important;-webkit-mask:url(../img/orn/cab-3.webp) 0 50%/auto 22px repeat-x;mask:url(../img/orn/cab-3.webp) 0 50%/auto 22px repeat-x}
+body>header{padding-bottom:max(56px,var(--hpb,56px))}
+/* filete duplo dos livros antigos, para separar seções */
+hr.filete{border:0;height:5px;border-top:1px solid var(--orn);border-bottom:2px solid var(--orn);opacity:.55;margin:34px auto;max-width:520px}
+@media print{body>header::after{display:none}}
