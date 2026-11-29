@@ -20,7 +20,7 @@
       s.textContent = ch;
       if (TEM.indexOf(up) < 0 || ch !== up) s.className = "capt";
       else {
-        s.className = "cap";
+        s.className = "cap"; s.setAttribute("data-l", ch.toLowerCase());
         s.style.setProperty("--m", "url(" + B + "img/orn/ini-" + ch.toLowerCase() + ".webp)");
       }
       t.parentNode.insertBefore(s, rest);
