@@ -41,6 +41,15 @@ h2{font:600 14px "Source Sans 3",sans-serif;letter-spacing:.07em;text-transform:
 .soon li{margin-bottom:6px}
 .note{background:var(--soft);border:1px solid var(--rule);border-radius:12px;padding:14px 18px;font:15px/1.5 "Source Sans 3",sans-serif;margin:30px 0 0}
 .note p{margin:0 0 6px}
+.filtro{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 6px;position:sticky;top:0;z-index:4;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--rule)}
+.filtro .fl{font:600 14px "Source Sans 3",sans-serif;color:var(--mute);margin-right:2px}
+.filtro button{font:600 14px "Source Sans 3",sans-serif;border:1px solid var(--rule);background:none;color:var(--ink);border-radius:999px;padding:6px 14px;min-height:38px;cursor:pointer}
+.filtro button small{font-weight:400;color:var(--mute)}
+.filtro button[aria-pressed=true]{background:var(--jen);border-color:var(--jen);color:#f3efe8}.filtro button[aria-pressed=true] small{color:#cfd7de}
+.filtro button.todos{border-style:dashed;color:var(--mute)}
+.filtro button:focus-visible{outline:2px solid var(--uru);outline-offset:2px}
+.fvazio{color:var(--mute);font-size:15px}
+[data-oculto]{display:none!important}
 </style>
 <link rel="stylesheet" href="/assets/i18n.css"><script src="/assets/i18n.js"></script>
 <link rel="stylesheet" href="/assets/orn.css"><script src="/assets/orn.js" defer></script>
@@ -55,9 +64,17 @@ h2{font:600 14px "Source Sans 3",sans-serif;letter-spacing:.07em;text-transform:
 </div></header>
 <main>
 <i class="cab c2" aria-hidden="true"></i>
+<div class="filtro ui" role="group" aria-label="Filtrar por língua">
+<span class="fl"><span class="L-pt">Mostrar:</span><span class="L-es" lang="es">Mostrar:</span></span>
+<button type="button" data-f="tupi" aria-pressed="false"><span class="L-pt">Tupi antigo</span><span class="L-es" lang="es">Tupí antiguo</span> <small></small></button>
+<button type="button" data-f="guarani" aria-pressed="false"><span class="L-pt">Guarani antigo</span><span class="L-es" lang="es">Guaraní antiguo</span> <small></small></button>
+<button type="button" data-f="nheengatu" aria-pressed="false"><span class="L-pt">Nheengatu e língua geral amazônica</span><span class="L-es" lang="es">Ñe’engatú y lengua general amazónica</span> <small></small></button>
+<button type="button" data-f="" class="todos" hidden><span class="L-pt">Mostrar tudo</span><span class="L-es" lang="es">Mostrar todo</span></button>
+</div>
+<p class="fvazio ui" hidden><span class="L-pt">Nenhum livro nesta seleção ainda.</span><span class="L-es" lang="es">Todavía no hay libros en esta selección.</span></p>
 <h2><span class="L-pt">Textos para ler online</span><span class="L-es">Textos para leer en línea</span></h2>
 
-<article class="book" id="bettendorff">
+<article class="book" id="bettendorff" data-l="nheengatu">
 <h3>Compendio da doutrina christãa na lingua portugueza, e brasilica</h3>
 <p class="by">P.e João Filipe Bettendorff, S.J. · Lisboa, 1800 (<span class="L-pt">escrito em 1681</span><span class="L-es">escrito en 1681</span>)</p>
 <p><span class="tag ui">tupi · <span class="L-pt">língua geral amazônica</span><span class="L-es">lengua general amazónica</span></span></p>
@@ -74,7 +91,7 @@ h2{font:600 14px "Source Sans 3",sans-serif;letter-spacing:.07em;text-transform:
 <hr class="filete">
 <h2><span class="L-pt">Dicionários</span><span class="L-es">Diccionarios</span></h2>
 
-<article class="book" id="vlb">
+<article class="book" id="vlb" data-l="tupi">
 <h3>Vocabulário na língua brasílica</h3>
 <p class="by"><span class="L-pt">Anônimo, jesuítas do Brasil, c. 1600–1621 · 2.ª ed. de Carlos Drumond, São Paulo, 1952–1953</span><span class="L-es">Anónimo, jesuitas de Brasil, c. 1600–1621 · 2.ª ed. de Carlos Drumond, São Paulo, 1952–1953</span></p>
 <p><span class="tag ui">tupi antigo</span></p>
@@ -90,7 +107,7 @@ h2{font:600 14px "Source Sans 3",sans-serif;letter-spacing:.07em;text-transform:
 </div>
 </article>
 
-<article class="book" id="montoya">
+<article class="book" id="montoya" data-l="guarani">
 <h3>Arte, y bocabulario de la lengua guarani</h3>
 <p class="by">P. Antonio Ruiz de Montoya, S.J. · Madrid, Juan Sánchez, 1640</p>
 <p><span class="tag ui">guarani antigo</span></p>
@@ -105,7 +122,7 @@ h2{font:600 14px "Source Sans 3",sans-serif;letter-spacing:.07em;text-transform:
 <a href="files/montoya-stardict-gn-es.zip" download="Arte, y bocabulario de la lengua guarani - Antonio Ruiz de Montoya - StarDict GN-ES.zip">StarDict GN→ES <small>1,4 MB</small></a>
 </div>
 </article>
-<article class="book" id="conquista-1733">
+<article class="book" id="conquista-1733" data-l="guarani">
 <h3 lang="gn">Aba reta y caray eŷ baecue Tupâ upe ynemboaguiye uca hague</h3>
 <p class="by">Antonio Ruiz de Montoya, S.J. · <span class="L-pt">versão guarani anônima, S. Nicolás, 1733 (cópia de 1754) · trad. port. de Baptista Caetano, 1879</span><span class="L-es" lang="es">versión guaraní anónima, San Nicolás, 1733 (copia de 1754) · trad. port. de Baptista Caetano, 1879</span></p>
 <p><span class="tag ui">guarani antigo</span></p>
@@ -119,7 +136,7 @@ h2{font:600 14px "Source Sans 3",sans-serif;letter-spacing:.07em;text-transform:
 </div>
 </article>
 
-<article class="book" id="vocabulario-caetano-1879">
+<article class="book" id="vocabulario-caetano-1879" data-l="guarani">
 <h3>Vocabulario das palavras guaranis usadas pelo traductor da “Conquista espiritual”</h3>
 <p class="by">Baptista Caetano de Almeida Nogueira · <i>Annaes da Bibliotheca Nacional</i>, vol. VII · Rio de Janeiro, 1879</p>
 <p><span class="tag ui">guarani antigo</span> <span class="tag ui"><span class="L-pt">dicionário</span><span class="L-es">diccionario</span></span></p>
@@ -134,7 +151,7 @@ h2{font:600 14px "Source Sans 3",sans-serif;letter-spacing:.07em;text-transform:
 <hr class="filete">
 <h2><span class="L-pt">Catecismos</span><span class="L-es">Catecismos</span></h2>
 
-<article class="book" id="araujo">
+<article class="book" id="araujo" data-l="tupi">
 <h3>Catecismo brasilico da doutrina christãa</h3>
 <p class="by">P.e Antônio de Araújo, S.J. · <span class="L-pt">2.ª ed., emendada por Bartolomeu de Leão</span><span class="L-es">2.ª ed., enmendada por Bartolomeu de Leão</span> · Lisboa, 1686</p>
 <p><span class="tag ui">tupi antigo</span></p>
@@ -146,7 +163,7 @@ h2{font:600 14px "Source Sans 3",sans-serif;letter-spacing:.07em;text-transform:
 <a href="files/araujo-catecismo-NoteAir.pdf" download="Catecismo brasilico da doutrina christãa - Antonio de Araujo - Note Air.pdf"><span class="L-pt">PDF tela 10″</span><span class="L-es">PDF pantalla 10″</span> <small>3,4 MB</small></a>
 </div>
 </article>
-<article class="book" id="manuscripto-guarany-1880">
+<article class="book" id="manuscripto-guarany-1880" data-l="guarani">
 <h3 lang="es">Declaracion de la doctrina christiana</h3>
 <p class="by">Elías del Rosario Ibarra · Paraguay, 1851 · <span class="L-pt">publ. por A. J. de Macedo Soares, com notas de Baptista Caetano (<i>Um manuscripto guarany</i>, 1880)</span><span class="L-es" lang="es">publ. por A. J. de Macedo Soares, con notas de Baptista Caetano (<i>Um manuscripto guarany</i>, 1880)</span></p>
 <p><span class="tag ui">guarani</span></p>
@@ -161,7 +178,7 @@ h2{font:600 14px "Source Sans 3",sans-serif;letter-spacing:.07em;text-transform:
 </article>
 <hr class="filete">
 <h2><span class="L-pt">Crônicas e obras científicas</span><span class="L-es">Crónicas y obras científicas</span></h2>
-<article class="book" id="staden">
+<article class="book" id="staden" data-l="tupi">
 <h3 lang="de">Warhaftige Historia</h3>
 <p class="by">Hans Staden · Marburg, 1557</p>
 <p><span class="tag ui">tupi antigo</span> <span class="tag ui"><span class="L-pt">alemão</span><span class="L-es">alemán</span></span></p>
@@ -172,7 +189,7 @@ h2{font:600 14px "Source Sans 3",sans-serif;letter-spacing:.07em;text-transform:
 <a href="https://www.deutschestextarchiv.de/book/show/staden_landschafft_1557"><span class="L-pt">Fac-símile e transcrição (Deutsches Textarchiv)</span><span class="L-es">Facsímil y transcripción (Deutsches Textarchiv)</span></a>
 </div>
 </article>
-<article class="book" id="lery">
+<article class="book" id="lery" data-l="tupi">
 <h3 lang="fr">Histoire d'un voyage fait en la terre du Bresil</h3>
 <p class="by">Jean de Léry · La Rochelle, 1578</p>
 <p><span class="tag ui">tupi antigo</span> <span class="tag ui"><span class="L-pt">francês</span><span class="L-es">francés</span></span></p>
@@ -183,7 +200,7 @@ h2{font:600 14px "Source Sans 3",sans-serif;letter-spacing:.07em;text-transform:
 <a href="https://archive.org/details/reizedoordebinne03carv"><span class="L-pt">Fac-símile (Internet Archive)</span><span class="L-es">Facsímil (Internet Archive)</span></a>
 </div>
 </article>
-<article class="book" id="marcgrave">
+<article class="book" id="marcgrave" data-l="tupi">
 <h3>Historia naturalis Brasiliae</h3>
 <p class="by">Willem Piso e Georg Marcgrave · <span class="L-pt">ed. de Joannes de Laet</span><span class="L-es">ed. de Joannes de Laet</span> · Leiden e Amsterdã, 1648</p>
 <p><span class="tag ui">tupi antigo</span> <span class="tag ui">latim</span></p>
@@ -198,9 +215,9 @@ h2{font:600 14px "Source Sans 3",sans-serif;letter-spacing:.07em;text-transform:
 <hr class="filete">
 <h2><span class="L-pt">Em preparação</span><span class="L-es">En preparación</span></h2>
 <ul class="soon">
-<li><i>Diccionario portuguez–brasiliano e brasiliano–portuguez</i> <span class="L-pt">(1795; reed. São Paulo, 1934) — língua geral amazônica</span><span class="L-es">(1795; reed. São Paulo, 1934) — lengua general amazónica</span></li>
-<li><i>Arte de grammatica da lingua brasilica</i>, Luís Figueira <span class="L-pt">(Lisboa, 1687) — com um capítulo por página, para estudar online</span><span class="L-es">(Lisboa, 1687) — con un capítulo por página, para estudiar en línea</span></li>
-<li><i>Tesoro de la lengua guarani</i>, Antonio Ruiz de Montoya <span class="L-pt">(Madri, 1639) — dicionário guarani–espanhol</span><span class="L-es">(Madrid, 1639) — diccionario guaraní–español</span></li>
+<li data-l="nheengatu"><i>Diccionario portuguez–brasiliano e brasiliano–portuguez</i> <span class="L-pt">(1795; reed. São Paulo, 1934) — língua geral amazônica</span><span class="L-es">(1795; reed. São Paulo, 1934) — lengua general amazónica</span></li>
+<li data-l="tupi"><i>Arte de grammatica da lingua brasilica</i>, Luís Figueira <span class="L-pt">(Lisboa, 1687) — com um capítulo por página, para estudar online</span><span class="L-es">(Lisboa, 1687) — con un capítulo por página, para estudiar en línea</span></li>
+<li data-l="guarani"><i>Tesoro de la lengua guarani</i>, Antonio Ruiz de Montoya <span class="L-pt">(Madri, 1639) — dicionário guarani–espanhol</span><span class="L-es">(Madrid, 1639) — diccionario guaraní–español</span></li>
 </ul>
 
 <div class="note">
@@ -211,6 +228,25 @@ h2{font:600 14px "Source Sans 3",sans-serif;letter-spacing:.07em;text-transform:
 </main>
 <script>
 {const T={pt:'Biblioteca de tupi antigo e guarani antigo — livros para ler online e baixar',es:'Biblioteca de tupí antiguo y guaraní antiguo — libros para leer en línea y descargar'};const t=()=>{document.title=T[PTI18N.pick(['pt','es'])]};PTI18N.on(t);t();}
+</script>
+<script>
+(function(){var bs=[].slice.call(document.querySelectorAll('.filtro button[data-f]:not(.todos)')),todos=document.querySelector('.filtro .todos'),
+items=[].slice.call(document.querySelectorAll('article.book[data-l],ul.soon li[data-l]')),K='ptb-filtro';
+bs.forEach(function(b){var n=items.filter(function(i){return i.matches('article')&&i.dataset.l===b.dataset.f}).length;b.querySelector('small').textContent='('+n+')'});
+function sel(){return bs.filter(function(b){return b.getAttribute('aria-pressed')==='true'}).map(function(b){return b.dataset.f})}
+function apply(push){var S=sel();items.forEach(function(i){if(!S.length||S.indexOf(i.dataset.l)>=0)i.removeAttribute('data-oculto');else i.setAttribute('data-oculto','')});
+ document.querySelectorAll('main h2').forEach(function(h){var e=h.nextElementSibling,vis=false,any=false;while(e&&e.tagName!=='H2'){if(e.matches('article.book,ul.soon')){any=true;if(e.matches('ul.soon')?e.querySelector('li:not([data-oculto])'):!e.hasAttribute('data-oculto'))vis=true}e=e.nextElementSibling}
+  if(any){if(vis)h.removeAttribute('data-oculto');else h.setAttribute('data-oculto','')}});
+ document.querySelectorAll('main hr').forEach(function(r){var n=r.nextElementSibling;if(n&&n.tagName==='H2'&&n.hasAttribute('data-oculto'))r.setAttribute('data-oculto','');else r.removeAttribute('data-oculto')});
+ var soon=document.querySelector('ul.soon');if(soon){if(soon.querySelector('li:not([data-oculto])'))soon.removeAttribute('data-oculto');else soon.setAttribute('data-oculto','')}
+ document.querySelector('.fvazio').hidden=!S.length||document.querySelector('article.book:not([data-oculto])')!==null;
+ todos.hidden=!S.length;
+ if(push){var u=new URL(location.href);if(S.length)u.searchParams.set('l',S.join(','));else u.searchParams.delete('l');history.replaceState(null,'',u)}}
+bs.forEach(function(b){b.addEventListener('click',function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');apply(true)})});
+todos.addEventListener('click',function(){bs.forEach(function(b){b.setAttribute('aria-pressed','false')});apply(true)});
+var q=new URLSearchParams(location.search).get('l');
+(q||'').split(',').forEach(function(f){bs.forEach(function(b){if(b.dataset.f===f)b.setAttribute('aria-pressed','true')})});
+apply(false)})();
 </script>
 </body>
 </html>
