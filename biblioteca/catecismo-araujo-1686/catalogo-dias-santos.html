@@ -143,6 +143,10 @@ sup.fn{color:var(--oca);font:600 .75em 'Source Sans 3',sans-serif;padding:0 1px}
 @media (prefers-color-scheme:dark){.ar p.cab img,.ar figure img,.ar img.ini{filter:invert(1) sepia(.35) brightness(.92)}}
 .ar p.nm,.ar span.nmi,.ar div.stn p{font-family:"Gentium Book Plus",Georgia,serif;color:var(--jenink)}
 body.sem-nm .ar p.nm,body.sem-nm .ar span.nmi,body.sem-nm .ar div.stn{display:none}
+.ar p.trl{font:15.5px/1.5 "Source Sans 3",sans-serif;color:var(--ink);margin:.15em 0 .6em;padding-left:10px;border-left:3px solid var(--rule)}
+.ar div.sp p.trl{margin-left:1.6em}.ar p.trl.c{text-align:center;border:0;padding:0}
+.ar div.trv{margin:.4em 0 1em}.ar div.trv p.trl{margin-bottom:.5em}
+body.sem-tr .ar p.trl{display:none}
 .ar h1[id],.ar h2[id],.ar h3[id]{scroll-margin-top:70px}
 .ar div.sp{margin:0 0 .45em}
 .ar table.em{font-size:14px}
@@ -167,7 +171,7 @@ main a{color:var(--jenink)}
 
 </div></header>
 <main>
-<div class="bar ui"><label class="colt"><input type="checkbox" id="nmc" checked> <span class="L-pt">Mostrar a forma normalizada do tupi</span><span class="L-es" lang="es">Mostrar la forma normalizada del tupí</span></label><span class="pn"><a href="livro-5.html">←</a><a href="./"><span class="L-pt">Índice</span><span class="L-es" lang="es">Índice</span></a><a href="livro-6.html">→</a></span></div>
+<div class="bar ui"><label class="colt"><input type="checkbox" id="nmc" checked> <span class="L-pt">Forma normalizada</span><span class="L-es" lang="es">Forma normalizada</span></label><label class="colt"><input type="checkbox" id="trc" checked> <span class="L-pt">Tradução</span><span class="L-es" lang="es">Traducción</span></label><span class="pn"><a href="livro-5.html">←</a><a href="./"><span class="L-pt">Índice</span><span class="L-es" lang="es">Índice</span></a><a href="livro-6.html">→</a></span></div>
 <div class="ar" lang="pt">
 <span class="apg" id="pg-120">120</span><p class="cab"><img src="img/cab_154.webp" alt=""/></p>
 <h1 id="h146">CATALOGO DOS DIAS SANTOS de guarda, &amp; de jejum.</h1>
@@ -297,7 +301,7 @@ main a{color:var(--jenink)}
 <i class="fecho" aria-hidden="true"></i>
 </main>
 <script>
-(function(){var c=document.getElementById('nmc'),K='araujo-nm';try{if(localStorage.getItem(K)==='0')c.checked=false}catch(e){}
-function set(){document.body.classList.toggle('sem-nm',!c.checked);try{localStorage.setItem(K,c.checked?'1':'0')}catch(e){}}c.addEventListener('change',set);set()})();
+[['nmc','araujo-nm','sem-nm'],['trc','araujo-tr','sem-tr']].forEach(function(a){var c=document.getElementById(a[0]);if(!c)return;try{if(localStorage.getItem(a[1])==='0')c.checked=false}catch(e){}
+function set(){document.body.classList.toggle(a[2],!c.checked);try{localStorage.setItem(a[1],c.checked?'1':'0')}catch(e){}}c.addEventListener('change',set);set()});
 </script>
 </body></html>
