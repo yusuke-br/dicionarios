@@ -101,7 +101,7 @@ p.glh{font:14px "Source Sans 3",sans-serif;color:var(--mute);margin:4px 0 14px}
 #glx{position:absolute;right:6px;top:4px;border:0;background:none;font-size:22px;cursor:pointer;color:var(--mute);min-width:32px;min-height:32px}
 #lb{position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:60;display:flex;align-items:center;justify-content:center;padding:12px}#lb[hidden]{display:none}
 #lb img{max-height:94vh;max-width:96vw;background:#fff;box-shadow:0 4px 30px rgba(0,0,0,.5)}#lb button{position:absolute;top:8px;right:10px;font-size:30px;background:none;border:0;color:#fff;cursor:pointer;min-width:44px;min-height:44px}
-#lb .cap{position:absolute;bottom:8px;left:0;right:0;text-align:center;color:#eee;font:14px "Source Sans 3",sans-serif}
+#lb .lbc{position:absolute;bottom:8px;left:0;right:0;text-align:center;color:#eee;font:14px "Source Sans 3",sans-serif}
 .ntt{max-width:74ch;font-size:16.5px}.ntt h3{font:600 17px "Source Sans 3",sans-serif;margin:18px 0 6px}.ntt ul{margin:0 0 10px;padding-left:20px}.ntt p{margin:0 0 10px}
 .ntt dl.nts{margin:0 0 12px}.ntt dl.nts dt{font:600 14px "Source Sans 3",sans-serif;color:var(--oca);margin-top:8px}.ntt dl.nts dd{margin:0}
 .act{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 18px}
@@ -144,7 +144,7 @@ main a{color:var(--jenink)}
 </main>
 <script type="application/json" id="gld">{"w": {}, "ctx": {}}</script>
 <div id="glb" hidden><button type="button" id="glx" aria-label="×">×</button><div id="glc"></div></div>
-<div id="lb" hidden><button type="button" aria-label="×">×</button><img alt=""><div class="cap"></div></div>
+<div id="lb" hidden><button type="button" aria-label="×">×</button><img alt=""><div class="lbc"></div></div>
 <script>
 [['oc','anc-o','sem-o'],['tc','anc-t','sem-t'],['cc','anc-c','sem-cor']].forEach(function(a){var c=document.getElementById(a[0]);if(!c)return;try{if(localStorage.getItem(a[1])==='0')c.checked=false}catch(e){}
 function set(){document.body.classList.toggle(a[2],!c.checked);try{localStorage.setItem(a[1],c.checked?'1':'0')}catch(e){}}c.addEventListener('change',set);set()});
@@ -160,7 +160,7 @@ if(!g.pt&&!(x&&x[0]))h+='<small>'+(es?'Sin glosa todavía.':'Ainda sem glosa.')+
 else if(g.a==1)h+='<small>'+(es?'Glosa automática (Vocabulario na lingua brasilica)':'Glosa automática (Vocabulário na língua brasílica)')+'</small>';
 h+='<small>'+(es?'Forma normalizada automática.':'Forma normalizada automática.')+'</small>';
 c.innerHTML=h;b.hidden=false}
-var lb=document.getElementById('lb'),li=lb.querySelector('img'),lc=lb.querySelector('.cap');
+var lb=document.getElementById('lb'),li=lb.querySelector('img'),lc=lb.querySelector('.lbc');
 document.addEventListener('click',function(ev){var t=ev.target;var f=t.closest&&t.closest('a.fl');if(f){ev.preventDefault();li.src=f.getAttribute('href');lc.textContent='fol. '+f.dataset.f+' — Biblioteca Nacional (Rio de Janeiro)';lb.hidden=false;return}
 if(t.closest&&t.closest('#lb')){lb.hidden=true;li.src='';return}
 var w=t.closest&&t.closest('span.w');if(w){show(w);return}if(!b.contains(t))off()});
