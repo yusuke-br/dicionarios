@@ -157,6 +157,17 @@ body.sem-tr .ar p.trl{display:none}
 .act small{font-weight:400;color:var(--mute)}.act a.main small{color:#cfd7de}
 main a{color:var(--jenink)}
 .sum{list-style:none;padding:0;margin:8px 0 26px;max-width:80ch}.sum>li{margin:0 0 12px}.sum>li>a{font:400 20px/1.3 "IM Fell DW Pica",Georgia,serif}.sum .g{display:block;color:var(--mute);font-size:15px}
+.ar a.f18{font:600 10.5px/1 "Source Sans 3",sans-serif;color:var(--mute);vertical-align:super;text-decoration:none;border:1px solid var(--rule);border-radius:3px;padding:1px 3px;margin:0 .3em 0 -.1em;font-style:normal;letter-spacing:0;white-space:nowrap}
+.ar a.f18:hover,.ar a.f18:focus-visible{color:var(--jenink);border-color:var(--jenink)}
+#v18{position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:60;display:flex;align-items:center;justify-content:center;padding:44px 52px}#v18[hidden]{display:none}
+#v18 img{max-height:calc(100vh - 96px);max-width:100%;background:#fff;box-shadow:0 4px 30px rgba(0,0,0,.5)}
+#v18 button{position:absolute;background:none;border:0;color:#fff;cursor:pointer;min-width:44px;min-height:44px;font:30px/1 "Source Sans 3",sans-serif}
+#v18 .x{top:4px;right:8px}#v18 .pv{left:4px;top:50%;transform:translateY(-50%)}#v18 .nx{right:4px;top:50%;transform:translateY(-50%)}
+#v18 button:focus-visible{outline:2px solid #fff;outline-offset:2px}#v18 button[disabled]{opacity:.25;cursor:default}
+#v18 .cp{position:absolute;bottom:10px;left:0;right:0;text-align:center;color:#eee;font:14px "Source Sans 3",sans-serif;padding:0 12px}
+@media (max-width:600px){#v18{padding:44px 6px 40px}#v18 .pv,#v18 .nx{top:auto;bottom:2px;transform:none}}
+.e18{list-style:none;padding:0;margin:8px 0 14px;max-width:80ch;columns:2 20em;column-gap:28px;font-size:15.5px}.e18 li{break-inside:avoid;margin:0 0 4px}
+.e18 a{text-decoration:none}.e18 a:hover{text-decoration:underline}.e18 .g{color:var(--mute);font-size:14px}
 .sum ul{list-style:none;margin:4px 0 0 14px;padding:0;font-size:15.5px;columns:2 22em;column-gap:28px}.sum ul li{break-inside:avoid;margin:0 0 3px}
 .ar p.nm span.w{cursor:pointer;border-bottom:1px dotted var(--rule)}.ar p.nm span.w:hover,.ar p.nm span.w.on{border-bottom-color:var(--jenink);color:var(--ink)}
 p.glh{font:14px "Source Sans 3",sans-serif;color:var(--mute);margin:-4px 0 14px}body.sem-nm p.glh{display:none}
