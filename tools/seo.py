@@ -17,7 +17,7 @@ MON = {"@type": ["DefinedTermSet", "Dataset"], "@id": BASE + "/guarani-antigo/#d
        "keywords": ["guaraní antiguo", "guarani antigo", "Montoya", "diccionario guaraní", "lengua guaraní"]}
 LIVROS = {
  'biblioteca/staden-1557.html': dict(name="Warhaftige Historia und beschreibung eyner Landtschafft der Wilden Nacketen Grimmigen Menschfresser Leuthen", author="Hans Staden", date="1557", lang=["de", "pt", "es", "tpw"], img="/img/staden/s000.webp"),
- 'biblioteca/lery-1578-coloquio.html': dict(name="Colloque de l'entrée ou arrivée en la terre du Brésil (Histoire d'un voyage fait en la terre du Brésil)", author="Jean de Léry", date="1578", lang=["fr", "tpw", "pt", "es"], img="/img/g/lery-1000.webp"),
+ 'biblioteca/lery-1578-coloquio.html': dict(name="Colloque de l'entrée ou arrivée en la terre du Brésil (Histoire d'un voyage fait en la terre du Brésil)", author="Jean de Léry", date="1580", lang=["fr", "tpw", "pt", "es"], img="/img/g/lery-1000.webp"),
  'biblioteca/marcgrave-1648-livro-1.html': dict(name="Historia naturalis Brasiliae, liber I: de herbis", author="Georg Marcgrave", date="1648", lang=["la", "tpw", "pt", "es"], img="/img/hnb/n1_033.webp"),
  'biblioteca/marcgrave-1648-livro-2.html': dict(name="Historia naturalis Brasiliae, liber II: de fruticibus", author="Georg Marcgrave", date="1648", lang=["la", "tpw", "pt", "es"], img="/img/hnb/n2_070.webp"),
  'biblioteca/marcgrave-1648-livro-3.html': dict(name="Historia naturalis Brasiliae, liber III: de arboribus", author="Georg Marcgrave", date="1648", lang=["la", "tpw", "pt", "es"], img="/img/hnb/n3_095a.webp"),
