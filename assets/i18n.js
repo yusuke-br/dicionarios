@@ -37,7 +37,7 @@ function buildSwitch(){document.querySelectorAll('.lang').forEach(function(box){
  box.innerHTML=LANGS.filter(function(l){return l.ready||l.id===cur}).map(function(l){return '<button type="button" data-lang="'+l.id+'" lang="'+(HTMLLANG[l.id]||l.id)+'">'+l.name+'</button>'}).join('');
  box.addEventListener('click',function(e){var b=e.target.closest('button[data-lang]');if(b)set(b.dataset.lang)});});}
 H.classList.add('i18n','pre');var st=document.createElement('style');st.textContent='html.pre .L-'+cur+'{display:revert!important}';document.head.appendChild(st);H.setAttribute('data-lang',cur);H.classList.toggle('es',pick(['pt','es'])==='es');
-window.PTI18N={get lang(){return cur},langs:LANGS,chain:chain,pick:pick,set:set,apply:apply,on:function(f){hooks.push(f)}};
+window.PTI18N={get lang(){return cur},langs:LANGS,chain:chain,pick:pick,set:set,apply:apply,on:function(f){hooks.push(f)}};if(!window.I18N)window.I18N=window.PTI18N;
 function init(){buildSwitch();set(cur,false);H.classList.remove('pre');
  var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(apply,30)}).observe(document.body,{childList:true,subtree:true});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
